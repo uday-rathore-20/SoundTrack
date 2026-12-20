@@ -1,8 +1,12 @@
 # Python
-venv/
 __pycache__/
 *.pyc
+venv/
+**/venv/
+
+# Environment variables
 .env
+**/.env
 
 # React
 node_modules/
