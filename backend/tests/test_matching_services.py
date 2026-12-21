@@ -108,17 +108,19 @@ def test_partial_similarity_uses_weighted_jaccard_score(monkeypatch):
     }
 
 
-def test_empty_history_is_marked_insufficient_and_ranked_last(monkeypatch):
-    a = user(1, "alpha")
+def test_empty_history_is_marked_insufficient_and_ranked_after_valid_match(monkeypatch):
+    a = user(1, "alpha", [song(1, [artist(1)], [genre(1)])])
     no_data = user(2, "empty")
     match = user(3, "match", [song(1, [artist(1)], [genre(1)])])
     db = install_matching_db(monkeypatch, [a, no_data, match])
 
     results = service.get_matching_recommendations(db, 1)
 
-    assert [item["user_id"] for item in results] == [2, 3]
-    assert results[0]["compatibility"] is None
-    assert results[0]["insufficient_data"] is True
+    assert [item["user_id"] for item in results] == [3, 2]
+    assert results[0]["compatibility"] == 100.0
+    assert results[0]["insufficient_data"] is False
+    assert results[1]["compatibility"] is None
+    assert results[1]["insufficient_data"] is True
 
 
 def test_current_user_is_excluded_even_if_present_in_users(monkeypatch):
