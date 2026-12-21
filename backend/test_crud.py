@@ -1,4 +1,4 @@
-
+import uuid
 from backend.database import SessionLocal
 from backend import crud
 
@@ -7,13 +7,14 @@ def test_crud_operations():
     db = SessionLocal()
 
     try:
+        test_id = uuid.uuid4().hex[:8]
         print("\n--- SOUNDTRACK CRUD TESTING ---")
 
         # 1. CREATE USER
         user = crud.create_user(
             db=db,
-            username="test_soundtrack_user",
-            email="test_soundtrack@example.com",
+                       username=f"test_soundtrack_user_{test_id}",
+            email=f"test_soundtrack_{test_id}@example.com",
             password_hash="test_hashed_password",
             full_name="SoundTrack Test User"
         )
@@ -22,7 +23,7 @@ def test_crud_operations():
         # 2. CREATE SONG
         song = crud.create_song(
             db=db,
-            spotify_track_id="test_track_001",
+            spotify_track_id=f"test_track_{test_id}",
             title="Test Music Track",
             duration_ms=210000,
             album_name="Test Album"
@@ -32,7 +33,7 @@ def test_crud_operations():
         # 3. CREATE ARTIST
         artist = crud.create_artist(
             db=db,
-            spotify_artist_id="test_artist_001",
+            spotify_artist_id=f"test_artist_{test_id}",
             name="Test Music Artist"
         )
         print("Artist created:", artist.name)
